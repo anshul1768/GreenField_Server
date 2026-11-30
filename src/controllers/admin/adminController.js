@@ -37,7 +37,7 @@ const register = async (req, res) => {
 
 const login = async (req, res) => {
   const { email, password } = req.body;
-
+    const isproduction=process.env.ENV ? true : false;
   if (!email.trim() || !password.trim()) {
     throw new ApiError(400, "Please enter email and password");
   }
@@ -61,8 +61,8 @@ const login = async (req, res) => {
   }
   res.cookie("accessToken", token, {
     httpOnly: true,
-    secure: false,
-    sameSite: "lax",
+    secure: isproduction,
+    sameSite: isProduction ? "none" : "lax",
     maxAge: 24 * 60 * 60 * 1000,
   });
   return res
@@ -80,14 +80,13 @@ const getCurrentAdmin = async (req, res) => {
 
 const dashboardDetails = async (req, res) => {
   try {
-
     const leads = await Lead.find()
-  .populate("projectInterested", "propertyName")
-  .sort({ createdAt: -1 })
-  .limit(5);
+      .populate("projectInterested", "propertyName")
+      .sort({ createdAt: -1 })
+      .limit(5);
 
-    if(!leads){
-        leads=0;   
+    if (!leads) {
+      leads = 0;
     }
     const totalProperties = await Property.countDocuments();
 
@@ -110,7 +109,7 @@ const dashboardDetails = async (req, res) => {
       totalLeads,
       totalProperties,
       visitedCustomers,
-      leads
+      leads,
     };
 
     res
