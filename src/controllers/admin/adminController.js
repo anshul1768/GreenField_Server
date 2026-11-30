@@ -37,7 +37,7 @@ const register = async (req, res) => {
 
 const login = async (req, res) => {
   const { email, password } = req.body;
-    const isproduction=process.env.ENV ? true : false;
+  const isproduction = process.env.ENV ? true : false;
   if (!email.trim() || !password.trim()) {
     throw new ApiError(400, "Please enter email and password");
   }
@@ -62,7 +62,7 @@ const login = async (req, res) => {
   res.cookie("accessToken", token, {
     httpOnly: true,
     secure: isproduction,
-    sameSite: isProduction ? "none" : "lax",
+    sameSite: isproduction ? "none" : "lax",
     maxAge: 24 * 60 * 60 * 1000,
   });
   return res
