@@ -8,7 +8,7 @@ const router=express.Router();
 
 router.get("/",adminAuth,leads);
 router.get("/:id",adminAuth,getLeadById);
-router.patch("/:id/status",updateLeadStatus);
-router.post("/:id/notes",addCallNote);
+router.patch("/:id/status",adminAuth,updateLeadStatus);
+router.post("/:id/notes",adminAuth,addCallNote);
 
 export default router;
