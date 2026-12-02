@@ -32,6 +32,13 @@ const propertySchema = new mongoose.Schema(
 
     propertyImages: [
       {
+        name:{
+          type:String,
+          required:true,
+          trim:true,
+        },
+      
+      
         url: {
           type: String,
           required: true,

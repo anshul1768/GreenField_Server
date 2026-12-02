@@ -9,8 +9,9 @@ import projectRouter from "./src/routes/adminUploadRoutes.js"
 import siteRouter from "./src/routes/siteVisitRoutes.js"
 import cookieParser from "cookie-parser";
 import { getProjects, getSingleProject } from "./src/controllers/public projects/getProjectController.js";
-
+import propertiesRouter from "./src/routes/propertyRoutes.js";
 import leadsRouter from "./src/routes/lead.route.js";
+import { getAwards } from "./src/controllers/awards/awardController.js";
 const port =process.env.PORT||8706;
 const  app=express();
 
@@ -29,6 +30,7 @@ app.use("/api/health",healthRouter);
 
 app.use("/api/public/getprojects",getProjects);
 app.use("/api/public/getproject/:id",getSingleProject);
+app.use("/api/public/getawards",getAwards);
 
 //admin routes
 
@@ -37,6 +39,10 @@ app.use("/api/admin/project",projectRouter);
 
 //leads route
 app.use("/api/admin/leads",leadsRouter);
+
+
+//properties route
+app.use("/api/admin/properties",propertiesRouter);
 
 //site visit route
 app.use("/api/user/site_visit",siteRouter);
