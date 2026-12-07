@@ -12,6 +12,7 @@ import { getProjects, getSingleProject } from "./src/controllers/public projects
 import propertiesRouter from "./src/routes/propertyRoutes.js";
 import leadsRouter from "./src/routes/lead.route.js";
 import { getAwards } from "./src/controllers/awards/awardController.js";
+import { getTestimonials } from "./src/controllers/testimonials/testimonial.controller.js";
 const port =process.env.PORT||8706;
 const  app=express();
 
@@ -31,6 +32,7 @@ app.use("/api/health",healthRouter);
 app.use("/api/public/getprojects",getProjects);
 app.use("/api/public/getproject/:id",getSingleProject);
 app.use("/api/public/getawards",getAwards);
+app.use("/api/public/gettestimonials",getTestimonials);
 
 //admin routes
 

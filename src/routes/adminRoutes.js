@@ -2,7 +2,7 @@ import express from "express";
 import { dashboardDetails, login, register } from "../controllers/admin/adminController.js";
 import { adminAuth } from "../middleware/adminAuth.middleware.js";
 import { getCurrentAdmin } from "../controllers/admin/adminController.js";
-import { createTestimonial } from "../controllers/testimonials/testimonial.controller.js";
+import { createTestimonial, getTestimonials } from "../controllers/testimonials/testimonial.controller.js";
 import uploadAwardImage from "../middleware/uploadAward.middleware.js";
 import { createAward, getAwards } from "../controllers/awards/awardController.js";
 const router=express.Router();
